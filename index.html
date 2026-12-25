@@ -1,0 +1,1373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#092b3b">
+<meta name="description" content="Discover Port Shepstone Mall — shopping, dining, lifestyle and convenience on the KwaZulu-Natal South Coast.">
+<title>Port Shepstone Mall | More Than Shopping</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #092b3b;
+  --navy-light: #12475a;
+  --teal: #087e83;
+  --aqua: #b8e3dc;
+  --gold: #d6ae70;
+  --cream: #f7f5ef;
+  --white: #ffffff;
+  --ink: #18323b;
+  --muted: #73838a;
+  --line: rgba(9,43,59,.12);
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'DM Sans', Arial, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--cream);
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+.container {
+  width: min(1200px, 90%);
+  margin: auto;
+}
+
+.eyebrow {
+  color: var(--teal);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.section-heading {
+  font-family: var(--serif);
+  font-size: clamp(35px, 5vw, 58px);
+  line-height: 1.12;
+  font-weight: 600;
+  color: var(--navy);
+  margin-top: 14px;
+}
+
+.section-intro {
+  max-width: 580px;
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+  margin-top: 18px;
+}
+
+/* ANNOUNCEMENT BAR */
+
+.topbar {
+  background: var(--navy);
+  color: #e8f3ef;
+  padding: 10px 5%;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* NAVIGATION */
+
+header {
+  position: absolute;
+  top: 35px;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 22px 5%;
+  color: white;
+  transition: .35s ease;
+}
+
+header.scrolled {
+  position: fixed;
+  top: 0;
+  background: rgba(9,43,59,.96);
+  backdrop-filter: blur(15px);
+  padding: 14px 5%;
+  box-shadow: 0 8px 30px rgba(0,0,0,.12);
+}
+
+.nav-inner {
+  max-width: 1350px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo-main {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.logo-sub {
+  font-size: 8px;
+  letter-spacing: 4px;
+  margin-top: 7px;
+  color: var(--gold);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255,255,255,.88);
+  transition: .25s;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.nav-contact {
+  border: 1px solid rgba(255,255,255,.55);
+  padding: 13px 20px;
+  border-radius: 2px;
+}
+
+.menu-toggle {
+  display: none;
+  border: 1px solid rgba(255,255,255,.5);
+  background: transparent;
+  color: white;
+  padding: 9px 13px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 780px;
+  height: 94vh;
+  max-height: 950px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(4,25,37,.88), rgba(4,25,37,.42) 55%, rgba(4,25,37,.2)),
+    linear-gradient(0deg, rgba(4,25,37,.48), transparent 55%),
+    url("assets/images/hero.jpg") center/cover no-repeat;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(8,126,131,.18), transparent 60%);
+  pointer-events: none;
+}
+
+.hero-content {
+  width: min(1200px, 90%);
+  margin: auto;
+  position: relative;
+  z-index: 2;
+  padding-top: 60px;
+}
+
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--aqua);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-weight: 700;
+}
+
+.hero-label::before {
+  content: "";
+  width: 35px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(55px, 8.5vw, 112px);
+  line-height: .99;
+  max-width: 850px;
+  font-weight: 500;
+  margin: 28px 0;
+  letter-spacing: -2px;
+}
+
+.hero h1 span {
+  color: var(--aqua);
+  font-style: italic;
+}
+
+.hero-description {
+  max-width: 490px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: rgba(255,255,255,.82);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px 25px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: .3s ease;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.btn-primary:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  border: 1px solid rgba(255,255,255,.7);
+  color: white;
+}
+
+.btn-outline:hover {
+  background: white;
+  color: var(--navy);
+}
+
+.hero-bottom {
+  position: absolute;
+  z-index: 3;
+  bottom: 35px;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  color: rgba(255,255,255,.7);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* INTRO */
+
+.intro {
+  padding: 115px 0 105px;
+  background: var(--cream);
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 90px;
+  align-items: center;
+}
+
+.intro-copy {
+  padding: 20px 0;
+}
+
+.intro-copy p {
+  margin-top: 24px;
+  line-height: 2;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--teal);
+  margin-top: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.text-link span {
+  font-size: 20px;
+  transition: .3s;
+}
+
+.text-link:hover span {
+  transform: translateX(7px);
+}
+
+.intro-image {
+  position: relative;
+  min-height: 440px;
+}
+
+.intro-image img {
+  height: 440px;
+  border-radius: 3px;
+}
+
+.image-caption {
+  position: absolute;
+  bottom: -20px;
+  left: -25px;
+  background: var(--teal);
+  color: white;
+  padding: 23px 28px;
+  min-width: 190px;
+}
+
+.image-caption strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 30px;
+}
+
+.image-caption small {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* FOUR IMAGE GRID ANIMATION */
+
+.experience {
+  background: var(--navy);
+  padding: 115px 0 125px;
+  color: white;
+  overflow: hidden;
+}
+
+.experience .eyebrow {
+  color: var(--gold);
+}
+
+.experience .section-heading {
+  color: white;
+  max-width: 650px;
+}
+
+.experience .section-intro {
+  color: rgba(255,255,255,.65);
+}
+
+.experience-layout {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  align-items: center;
+  gap: 70px;
+  margin-top: 65px;
+}
+
+.experience-note {
+  border-left: 2px solid var(--gold);
+  padding-left: 25px;
+  color: rgba(255,255,255,.75);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.experience-note strong {
+  display: block;
+  color: white;
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, 210px);
+  gap: 12px;
+  perspective: 1000px;
+}
+
+.grid-image {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 3px;
+  opacity: 0;
+  transition:
+    transform 1.15s cubic-bezier(.2,.75,.2,1),
+    opacity .8s ease;
+}
+
+.grid-image img {
+  width: 100%;
+  height: 100%;
+  transition: transform .7s ease;
+}
+
+.grid-image:hover img {
+  transform: scale(1.07);
+}
+
+/* Each image has its own destination in the four-square grid */
+.grid-image:nth-child(1) {
+  transform: translate(-100px,-80px) rotate(-8deg);
+}
+.grid-image:nth-child(2) {
+  transform: translate(100px,-80px) rotate(8deg);
+}
+.grid-image:nth-child(3) {
+  transform: translate(-100px,80px) rotate(8deg);
+}
+.grid-image:nth-child(4) {
+  transform: translate(100px,80px) rotate(-8deg);
+}
+
+.image-grid.show .grid-image {
+  opacity: 1;
+  transform: translate(0,0) rotate(0);
+}
+
+.image-grid.show .grid-image:nth-child(2) {
+  transition-delay: .12s;
+}
+.image-grid.show .grid-image:nth-child(3) {
+  transition-delay: .24s;
+}
+.image-grid.show .grid-image:nth-child(4) {
+  transition-delay: .36s;
+}
+
+/* STATISTICS */
+
+.stats {
+  background: var(--aqua);
+  padding: 55px 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+}
+
+.stat {
+  text-align: center;
+  padding: 15px;
+  border-right: 1px solid rgba(9,43,59,.18);
+}
+
+.stat:last-child {
+  border: none;
+}
+
+.stat strong {
+  font-family: var(--serif);
+  font-size: 43px;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.stat span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--navy-light);
+  margin-top: 7px;
+  font-weight: 700;
+}
+
+/* DISCOVER */
+
+.discover {
+  padding: 120px 0;
+  background: white;
+}
+
+.discover-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+.discover-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+
+.discover-card {
+  position: relative;
+  min-height: 390px;
+  overflow: hidden;
+  color: white;
+  background: var(--navy);
+}
+
+.discover-card img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  transition: transform .8s ease;
+}
+
+.discover-card:hover img {
+  transform: scale(1.08);
+}
+
+.discover-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg,rgba(4,24,35,.9),transparent 75%);
+}
+
+.discover-card-content {
+  position: absolute;
+  z-index: 2;
+  bottom: 30px;
+  left: 27px;
+  right: 25px;
+}
+
+.discover-card-content small {
+  color: var(--aqua);
+  letter-spacing: 2px;
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.discover-card-content h3 {
+  font-family: var(--serif);
+  font-size: 31px;
+  font-weight: 500;
+  margin: 10px 0;
+}
+
+.discover-card-content p {
+  color: rgba(255,255,255,.75);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* MALL STORY */
+
+.story {
+  background: #e9eee9;
+  padding: 110px 0;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 75px;
+}
+
+.story-photo {
+  height: 500px;
+  overflow: hidden;
+}
+
+.story-photo img {
+  height: 100%;
+}
+
+.story-copy p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+  margin-top: 23px;
+}
+
+.story-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 35px;
+}
+
+.story-detail {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+
+.story-detail strong {
+  display: block;
+  color: var(--navy);
+  font-size: 14px;
+}
+
+.story-detail span {
+  font-size: 11px;
+  color: var(--muted);
+  display: block;
+  margin-top: 7px;
+}
+
+/* VISIT */
+
+.visit {
+  background: var(--teal);
+  color: white;
+  padding: 95px 0;
+}
+
+.visit-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 35px;
+}
+
+.visit .eyebrow {
+  color: var(--aqua);
+}
+
+.visit h2 {
+  font-family: var(--serif);
+  font-size: clamp(35px,5vw,58px);
+  font-weight: 500;
+  margin-top: 15px;
+}
+
+.visit p {
+  color: rgba(255,255,255,.78);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 15px;
+}
+
+/* FOOTER */
+
+footer {
+  background: #061e2a;
+  color: white;
+  padding: 75px 0 25px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 45px;
+  padding-bottom: 60px;
+}
+
+.footer-brand p {
+  color: rgba(255,255,255,.58);
+  font-size: 12px;
+  line-height: 1.9;
+  margin-top: 20px;
+  max-width: 260px;
+}
+
+.footer-column h4 {
+  color: var(--gold);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+
+.footer-column a,
+.footer-column p {
+  display: block;
+  color: rgba(255,255,255,.68);
+  font-size: 11px;
+  margin: 13px 0;
+  line-height: 1.7;
+}
+
+.footer-column a:hover {
+  color: var(--aqua);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.13);
+  padding-top: 23px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: rgba(255,255,255,.45);
+  font-size: 10px;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+  .nav-links {
+    gap: 15px;
+  }
+
+  .nav-links a {
+    font-size: 10px;
+  }
+
+  .intro-grid,
+  .experience-layout,
+  .story-grid {
+    gap: 40px;
+  }
+
+  .image-grid {
+    grid-template-rows: repeat(2,170px);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width: 700px) {
+  .topbar {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  header {
+    top: 32px;
+    padding: 18px 5%;
+  }
+
+  header.scrolled {
+    padding: 14px 5%;
+  }
+
+  .logo-main {
+    font-size: 19px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--navy);
+    padding: 25px 7%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 23px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 690px;
+    height: 88vh;
+    background-position: 58% center;
+  }
+
+  .hero h1 {
+    font-size: clamp(52px,13vw,78px);
+    letter-spacing: -1px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .hero-bottom {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .intro,
+  .experience,
+  .discover,
+  .story {
+    padding: 80px 0;
+  }
+
+  .intro-grid,
+  .experience-layout,
+  .story-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .intro-image {
+    margin: 0 10px 20px 0;
+  }
+
+  .intro-image img {
+    height: 320px;
+  }
+
+  .image-caption {
+    left: -10px;
+  }
+
+  .experience-layout {
+    margin-top: 40px;
+  }
+
+  .image-grid {
+    grid-template-rows: repeat(2,145px);
+    gap: 8px;
+  }
+
+  .experience-note {
+    font-size: 13px;
+  }
+
+  .stats {
+    padding: 35px 0;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 25px;
+  }
+
+  .stat:nth-child(2) {
+    border-right: none;
+  }
+
+  .stat strong {
+    font-size: 35px;
+  }
+
+  .stat span {
+    font-size: 9px;
+  }
+
+  .discover-header {
+    display: block;
+  }
+
+  .discover-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .discover-card {
+    min-height: 340px;
+  }
+
+  .story-photo {
+    height: 340px;
+  }
+
+  .visit {
+    padding: 75px 0;
+  }
+
+  .visit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .visit .btn {
+    width: fit-content;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 20px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+}
+
+@media(max-width: 380px) {
+  .hero h1 {
+    font-size: 48px;
+  }
+
+  .image-grid {
+    grid-template-rows: repeat(2,120px);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal,
+  .grid-image {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  A new destination for shopping, connection and everyday experiences
+</div>
+
+<header id="header">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-main">PORT SHEPSTONE</span>
+      <span class="logo-sub">MALL · SOUTH COAST</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+      ☰
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="stores.html">Stores</a></li>
+      <li><a href="dining.html">Dining</a></li>
+      <li><a href="explore.html">Explore</a></li>
+      <li><a href="whats-on.html">What's On</a></li>
+      <li><a href="location.html">Find Us</a></li>
+      <li><a href="contact.html" class="nav-contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-label">Welcome to the South Coast</div>
+
+    <h1>A place to<br>discover <span>more.</span></h1>
+
+    <p class="hero-description">
+      More than a shopping destination. A place where retail,
+      dining, convenience and community come together in the
+      heart of Port Shepstone.
+    </p>
+
+    <div class="hero-actions">
+      <a href="stores.html" class="btn btn-primary">Explore the mall ↗</a>
+      <a href="location.html" class="btn btn-outline">Plan your visit</a>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <span>Port Shepstone · KwaZulu-Natal</span>
+    <span>Discover your destination ↓</span>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="intro">
+  <div class="container intro-grid">
+    <div class="intro-copy reveal">
+      <div class="eyebrow">A destination with purpose</div>
+      <h2 class="section-heading">
+        Bringing the<br>community closer.
+      </h2>
+
+      <p>
+        Located in the heart of Port Shepstone, Port Shepstone Mall
+        brings together shopping, essential services, food and
+        everyday convenience in one connected destination.
+      </p>
+
+      <p>
+        Designed around the movement of people and the rhythm of
+        the South Coast, the mall offers a modern space for
+        individuals, families, businesses and visitors.
+      </p>
+
+      <a href="about.html" class="text-link">
+        Discover our story <span>→</span>
+      </a>
+    </div>
+
+    <div class="intro-image reveal">
+      <img src="assets/images/mall-interior.jpg" alt="Port Shepstone Mall interior">
+      <div class="image-caption">
+        <strong>65+</strong>
+        <small>Shopping experiences</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUR IMAGE EXPERIENCE -->
+<section class="experience">
+  <div class="container">
+    <div class="eyebrow reveal">Experience the difference</div>
+
+    <h2 class="section-heading reveal">
+      Every visit has<br>a little more to offer.
+    </h2>
+
+    <p class="section-intro reveal">
+      From everyday essentials to moments worth sharing,
+      discover a destination designed around the things that
+      bring people together.
+    </p>
+
+    <div class="experience-layout">
+      <div class="experience-note reveal">
+        <strong>One destination.<br>Many possibilities.</strong>
+        Whether you're shopping, meeting friends, enjoying a meal
+        or taking care of everyday essentials, there is something
+        here for every kind of day.
+        <br>
+        <a href="explore.html" class="text-link" style="color:var(--aqua)">
+          Explore more <span>→</span>
+        </a>
+      </div>
+
+      <div class="image-grid" id="imageGrid">
+        <div class="grid-image">
+          <img src="assets/images/collision-1.jpg" alt="Shopping at the mall">
+        </div>
+        <div class="grid-image">
+          <img src="assets/images/collision-2.jpg" alt="Dining experience">
+        </div>
+        <div class="grid-image">
+          <img src="assets/images/collision-3.jpg" alt="Mall lifestyle">
+        </div>
+        <div class="grid-image">
+          <img src="assets/images/collision-4.jpg" alt="Mall architecture">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATISTICS -->
+<section class="stats">
+  <div class="container stats-grid">
+    <div class="stat reveal">
+      <strong>65+</strong>
+      <span>Retail tenants</span>
+    </div>
+
+    <div class="stat reveal">
+      <strong>23,890</strong>
+      <span>Square metres</span>
+    </div>
+
+    <div class="stat reveal">
+      <strong>470+</strong>
+      <span>Parking bays</span>
+    </div>
+
+    <div class="stat reveal">
+      <strong>3</strong>
+      <span>Levels of discovery</span>
+    </div>
+  </div>
+</section>
+
+<!-- DISCOVER -->
+<section class="discover">
+  <div class="container">
+    <div class="discover-header reveal">
+      <div>
+        <div class="eyebrow">Explore the possibilities</div>
+        <h2 class="section-heading">Find your kind of day.</h2>
+        <p class="section-intro">
+          However you choose to spend your time, your next
+          experience starts here.
+        </p>
+      </div>
+
+      <a href="explore.html" class="text-link">
+        View all experiences <span>→</span>
+      </a>
+    </div>
+
+    <div class="discover-grid">
+      <a href="stores.html" class="discover-card reveal">
+        <img src="assets/images/shopping.jpg" alt="Shopping">
+        <div class="discover-card-content">
+          <small>01 · RETAIL</small>
+          <h3>Shop your way.</h3>
+          <p>Discover fashion, essentials, beauty and more.</p>
+        </div>
+      </a>
+
+      <a href="dining.html" class="discover-card reveal">
+        <img src="assets/images/dining.jpg" alt="Food and dining">
+        <div class="discover-card-content">
+          <small>02 · FOOD & DRINK</small>
+          <h3>Make time for flavour.</h3>
+          <p>Take a break, enjoy a meal and share a moment.</p>
+        </div>
+      </a>
+
+      <a href="explore.html" class="discover-card reveal">
+        <img src="assets/images/lifestyle.jpg" alt="Lifestyle at the mall">
+        <div class="discover-card-content">
+          <small>03 · LIFESTYLE</small>
+          <h3>More to experience.</h3>
+          <p>Enjoy the spaces, services and experiences around you.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MALL STORY -->
+<section class="story">
+  <div class="container story-grid">
+    <div class="story-photo reveal">
+      <img src="assets/images/mall-exterior.jpg" alt="Port Shepstone Mall exterior">
+    </div>
+
+    <div class="story-copy reveal">
+      <div class="eyebrow">Connected to the community</div>
+      <h2 class="section-heading">
+        Built around<br>the way life moves.
+      </h2>
+
+      <p>
+        Port Shepstone Mall is more than a retail space.
+        Its connection to public transport and the surrounding
+        town makes it a convenient destination for the wider
+        South Coast community.
+      </p>
+
+      <div class="story-details">
+        <div class="story-detail">
+          <strong>Central location</strong>
+          <span>Port Shepstone, KZN</span>
+        </div>
+        <div class="story-detail">
+          <strong>Three levels</strong>
+          <span>Shopping and services</span>
+        </div>
+        <div class="story-detail">
+          <strong>Public transport</strong>
+          <span>Integrated transit hub</span>
+        </div>
+        <div class="story-detail">
+          <strong>Everyday convenience</strong>
+          <span>Retail and essential services</span>
+        </div>
+      </div>
+
+      <a href="facilities.html" class="text-link">
+        Discover our facilities <span>→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit">
+  <div class="container visit-grid">
+    <div class="reveal">
+      <div class="eyebrow">Your next visit starts here</div>
+      <h2>We'll see you at the mall.</h2>
+      <p>
+        Find us at the corner of Nelson Mandela Drive and Ryder Street,
+        Port Shepstone, KwaZulu-Natal.
+      </p>
+    </div>
+
+    <div class="reveal">
+      <a href="location.html" class="btn btn-primary">Get directions ↗</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-main">PORT SHEPSTONE</span>
+          <span class="logo-sub">MALL · SOUTH COAST</span>
+        </a>
+
+        <p>
+          A destination for shopping, dining, connection
+          and everyday experiences on the KwaZulu-Natal South Coast.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Discover</h4>
+        <a href="about.html">Our Story</a>
+        <a href="stores.html">Stores</a>
+        <a href="dining.html">Dining</a>
+        <a href="gallery.html">Gallery</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Information</h4>
+        <a href="transport.html">Transport</a>
+        <a href="facilities.html">Facilities</a>
+        <a href="whats-on.html">What's On</a>
+        <a href="location.html">Find Us</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Get in touch</h4>
+        <p>Port Shepstone, KwaZulu-Natal, 4240</p>
+        <a href="tel:0611447755">061 144 7755</a>
+        <a href="contact.html">Contact the mall</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Port Shepstone Mall. All rights reserved.</span>
+      <span>Designed with purpose.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const header = document.getElementById("header");
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+window.addEventListener("scroll", () => {
+  header.classList.toggle("scrolled", window.scrollY > 70);
+});
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", isOpen);
+  menuToggle.textContent = isOpen ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+  });
+});
+
+// Reveal sections as they enter the screen
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  revealObserver.observe(element);
+});
+
+// Assemble the four images into their own 2 x 2 grid positions
+const imageGrid = document.getElementById("imageGrid");
+
+const gridObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      imageGrid.classList.add("show");
+      gridObserver.unobserve(imageGrid);
+    }
+  });
+}, { threshold: 0.2 });
+
+gridObserver.observe(imageGrid);
+
+// Automatic current year
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
