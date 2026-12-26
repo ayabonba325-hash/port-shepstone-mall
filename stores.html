@@ -388,9 +388,7 @@
     async function loadStores() {
       showState('Loading stores', 'Please wait while we load the directory.');
       const { data, error } = await supabase
-        .from('public_tenant_directory')
-        .select('business_name, category, unit_number')
-        .order('business_name', { ascending: true });
+        .rpc('get_public_tenant_directory');
 
       if (error) {
         console.error('Store directory error:', error);
