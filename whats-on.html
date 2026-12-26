@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#092d35">
+<title>What's On | Port Shepstone Mall</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#092d35;
+  --teal:#14515a;
+  --cream:#f7f4ed;
+  --gold:#c9a45c;
+  --white:#fff;
+  --muted:#68777a;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--navy);
+  font-family:'DM Sans',sans-serif;
+}
+header {
+  background:var(--navy);
+  color:white;
+  padding:20px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.brand {
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  font-weight:700;
+}
+.brand span { color:var(--gold); }
+nav { display:flex; gap:20px; flex-wrap:wrap; }
+nav a {
+  color:#eee;
+  text-decoration:none;
+  font-size:13px;
+}
+nav a:hover { color:var(--gold); }
+.hero {
+  background:linear-gradient(120deg,#092d35,#14515a);
+  color:white;
+  padding:75px 7%;
+}
+.eyebrow {
+  color:var(--gold);
+  letter-spacing:3px;
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+}
+h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,6vw,62px);
+  margin:15px 0;
+}
+.hero p {
+  color:#d9e4e2;
+  max-width:550px;
+  line-height:1.8;
+}
+main {
+  max-width:1150px;
+  margin:auto;
+  padding:55px 7%;
+  min-height:350px;
+}
+.section-heading {
+  font-family:'Playfair Display',serif;
+  font-size:32px;
+  margin:0 0 10px;
+}
+.intro {
+  color:var(--muted);
+  margin-bottom:35px;
+}
+.events {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:22px;
+}
+.event {
+  background:white;
+  border-radius:10px;
+  padding:26px;
+  border:1px solid #e8e3d8;
+  box-shadow:0 8px 25px rgba(9,45,53,.05);
+}
+.event-date {
+  color:#987638;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+.event h3 {
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  margin:14px 0;
+}
+.event p {
+  color:#657477;
+  font-size:14px;
+  line-height:1.8;
+  white-space:pre-wrap;
+}
+.location {
+  border-top:1px solid #eee8dd;
+  margin-top:20px;
+  padding-top:15px;
+  color:var(--teal);
+  font-size:13px;
+  font-weight:600;
+}
+.message {
+  background:white;
+  border:1px solid #e8e3d8;
+  padding:30px;
+  border-radius:10px;
+  color:var(--muted);
+  text-align:center;
+}
+footer {
+  background:var(--navy);
+  color:#d4dfdc;
+  padding:30px 7%;
+  font-size:13px;
+  text-align:center;
+}
+footer span { color:var(--gold); }
+@media(max-width:600px) {
+  header { padding:18px 5%; }
+  nav { gap:13px; }
+  .hero { padding:55px 6%; }
+  main { padding:40px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">PORT SHEPSTONE <span>MALL</span></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="stores.html">Stores</a>
+    <a href="dining.html">Dining</a>
+    <a href="whats-on.html">What's On</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Discover something happening</div>
+  <h1>What's On</h1>
+  <p>Discover upcoming events, activities and special experiences at Port Shepstone Mall.</p>
+</section>
+
+<main>
+  <h2 class="section-heading">Events & Activities</h2>
+  <p class="intro">See what's happening at the mall.</p>
+
+  <div id="eventMessage" class="message">
+    Loading events...
+  </div>
+
+  <div id="events" class="events"></div>
+</main>
+
+<footer>
+  © <span>Port Shepstone Mall</span> · All rights reserved.
+</footer>
+
+<script type="module">
+import { supabase } from './js/supabase.js';
+
+const eventsContainer = document.getElementById('events');
+const eventMessage = document.getElementById('eventMessage');
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[char]);
+}
+
+function formatDate(value) {
+  if (!value) return 'Date to be announced';
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return 'Date to be announced';
+
+  return date.toLocaleString('en-ZA', {
+    weekday:'long',
+    day:'numeric',
+    month:'long',
+    year:'numeric',
+    hour:'2-digit',
+    minute:'2-digit'
+  });
+}
+
+async function loadEvents() {
+  eventMessage.style.display = 'block';
+  eventMessage.textContent = 'Loading events...';
+  eventsContainer.innerHTML = '';
+
+  const { data, error } = await supabase
+    .from('events')
+    .select('id,title,description,location,starts_at,ends_at')
+    .ilike('status', 'published')
+    .order('starts_at', { ascending:true });
+
+  if (error) {
+    console.error('Events loading error:', error);
+    eventMessage.textContent =
+      'We could not load events right now. Please try again later.';
+    return;
+  }
+
+  const now = new Date();
+
+  const upcomingEvents = (data || []).filter(event => {
+    const end = event.ends_at ? new Date(event.ends_at) : null;
+    const start = event.starts_at ? new Date(event.starts_at) : null;
+
+    return end ? end >= now : (!start || start >= now);
+  });
+
+  if (upcomingEvents.length === 0) {
+    eventMessage.textContent =
+      'There are currently no upcoming events. Please check back soon.';
+    return;
+  }
+
+  eventMessage.style.display = 'none';
+
+  eventsContainer.innerHTML = upcomingEvents.map(event => `
+    <article class="event">
+      <div class="event-date">
+        ${escapeHTML(formatDate(event.starts_at))}
+      </div>
+      <h3>${escapeHTML(event.title)}</h3>
+      <p>${escapeHTML(event.description || 'More information coming soon.')}</p>
+      <div class="location">
+        📍 ${escapeHTML(event.location || 'Port Shepstone Mall')}
+      </div>
+    </article>
+  `).join('');
+}
+
+loadEvents();
+</script>
+
+</body>
+</html>
