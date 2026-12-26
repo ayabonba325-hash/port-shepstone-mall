@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#073b3a">
+  <meta name="description" content="Explore the stores and retailers at Port Shepstone Mall.">
+  <title>Stores | Port Shepstone Mall</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal:#073b3a;
+      --teal-light:#0d5550;
+      --cream:#f7f4ec;
+      --gold:#c6a45b;
+      --ink:#182522;
+      --muted:#68736e;
+      --white:#fff;
+      --line:#e7e4db;
+      --shadow:0 16px 45px rgba(7,59,58,.09);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0;
+      background:var(--cream);
+      color:var(--ink);
+      font-family:"DM Sans",sans-serif;
+    }
+    a { color:inherit; text-decoration:none; }
+    .topbar {
+      background:var(--teal);
+      color:#fff;
+      padding:13px 6%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      font-size:12px;
+      letter-spacing:.08em;
+    }
+    .topbar a { color:#f0d99f; }
+    header {
+      background:rgba(255,255,255,.96);
+      border-bottom:1px solid var(--line);
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+    .nav {
+      max-width:1240px;
+      margin:auto;
+      padding:18px 5%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+    .brand {
+      color:var(--teal);
+      font-family:"Playfair Display",serif;
+      font-weight:700;
+      font-size:22px;
+      line-height:1.05;
+      white-space:nowrap;
+    }
+    .brand span {
+      display:block;
+      margin-top:5px;
+      color:var(--gold);
+      font:600 9px "DM Sans",sans-serif;
+      letter-spacing:.24em;
+      text-transform:uppercase;
+    }
+    .navlinks {
+      display:flex;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+      gap:22px;
+      font-size:13px;
+      font-weight:600;
+    }
+    .navlinks a { color:#40504b; }
+    .navlinks a:hover,.navlinks a.active { color:var(--teal-light); }
+    .hero {
+      background:linear-gradient(115deg,rgba(4,42,41,.97),rgba(7,59,58,.88));
+      color:#fff;
+      padding:76px 6% 72px;
+    }
+    .hero-inner { max-width:1120px; margin:auto; }
+    .eyebrow {
+      color:#e0c37f;
+      text-transform:uppercase;
+      letter-spacing:.22em;
+      font-size:11px;
+      font-weight:700;
+    }
+    h1 {
+      margin:15px 0 14px;
+      font:700 clamp(42px,7vw,68px)/1.05 "Playfair Display",serif;
+      letter-spacing:-.025em;
+    }
+    .hero p {
+      max-width:610px;
+      margin:0;
+      color:rgba(255,255,255,.78);
+      font-size:16px;
+      line-height:1.8;
+    }
+    main {
+      max-width:1120px;
+      margin:auto;
+      padding:54px 5% 90px;
+    }
+    .intro {
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:25px;
+      margin-bottom:26px;
+    }
+    h2 {
+      margin:0 0 8px;
+      color:var(--teal);
+      font:700 30px "Playfair Display",serif;
+    }
+    .intro p { margin:0; color:var(--muted); line-height:1.7; font-size:14px; }
+    .count {
+      color:var(--teal);
+      font-size:13px;
+      font-weight:700;
+      white-space:nowrap;
+    }
+    .tools {
+      display:grid;
+      grid-template-columns:minmax(0,1fr) 220px;
+      gap:12px;
+      margin:26px 0 30px;
+    }
+    .tools input,.tools select {
+      width:100%;
+      min-height:52px;
+      border:1px solid #deded4;
+      border-radius:8px;
+      background:#fff;
+      padding:0 16px;
+      color:var(--ink);
+      font:500 14px "DM Sans",sans-serif;
+      outline:none;
+    }
+    .tools input:focus,.tools select:focus {
+      border-color:var(--gold);
+      box-shadow:0 0 0 3px rgba(198,164,91,.14);
+    }
+    .grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:18px;
+    }
+    .store-card {
+      min-height:166px;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:10px;
+      padding:23px;
+      box-shadow:0 5px 20px rgba(15,40,34,.035);
+      transition:transform .2s ease,box-shadow .2s ease;
+    }
+    .store-card:hover {
+      transform:translateY(-3px);
+      box-shadow:var(--shadow);
+    }
+    .store-category {
+      display:inline-block;
+      color:#8b6d31;
+      background:#f6f0e2;
+      border-radius:30px;
+      padding:6px 10px;
+      font-size:10px;
+      font-weight:700;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+    .store-card h3 {
+      margin:17px 0 8px;
+      color:var(--teal);
+      font:700 21px "Playfair Display",serif;
+      overflow-wrap:anywhere;
+    }
+    .unit {
+      color:var(--muted);
+      font-size:12px;
+    }
+    .state {
+      grid-column:1/-1;
+      text-align:center;
+      padding:48px 22px;
+      background:#fff;
+      border:1px dashed #d8d7cc;
+      border-radius:10px;
+      color:var(--muted);
+      line-height:1.7;
+    }
+    .state strong {
+      display:block;
+      margin-bottom:7px;
+      color:var(--teal);
+      font:700 23px "Playfair Display",serif;
+    }
+    .error { color:#9c3939; }
+    .back-link {
+      display:inline-block;
+      margin-top:28px;
+      color:var(--teal);
+      font-size:13px;
+      font-weight:700;
+      border-bottom:1px solid var(--gold);
+      padding-bottom:5px;
+    }
+    footer {
+      background:#062f2e;
+      color:rgba(255,255,255,.72);
+      padding:32px 6%;
+      font-size:12px;
+    }
+    .footer-inner {
+      max-width:1120px;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:16px;
+    }
+    footer strong {
+      color:#fff;
+      font:700 18px "Playfair Display",serif;
+    }
+    @media(max-width:800px) {
+      .nav { align-items:flex-start; flex-direction:column; }
+      .navlinks { justify-content:flex-start; gap:14px 18px; }
+      .hero { padding:58px 6%; }
+      .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media(max-width:560px) {
+      .topbar { padding:11px 5%; font-size:10px; }
+      .nav { padding:16px 5%; }
+      .navlinks { gap:12px 15px; font-size:12px; }
+      main { padding:40px 5% 65px; }
+      .intro { align-items:flex-start; flex-direction:column; }
+      .tools { grid-template-columns:1fr; }
+      .grid { grid-template-columns:1fr; }
+      .store-card { min-height:145px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span>PORT SHEPSTONE · KWAZULU-NATAL</span>
+    <a href="index.html">Back to mall home</a>
+  </div>
+
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">PORT SHEPSTONE MALL<span>Shopping · Lifestyle · Community</span></a>
+      <div class="navlinks">
+        <a href="index.html">Home</a>
+        <a class="active" href="stores.html">Stores</a>
+        <a href="dining.html">Dining</a>
+        <a href="explore.html">Explore</a>
+        <a href="whats-on.html">What's On</a>
+        <a href="location.html">Find Us</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Discover the mall</div>
+      <h1>Find your store.</h1>
+      <p>Explore the retailers at Port Shepstone Mall. Search by store name or browse by category to find what you are looking for.</p>
+    </div>
+  </section>
+
+  <main>
+    <div class="intro">
+      <div>
+        <h2>Our stores</h2>
+        <p>A directory of confirmed retailers at Port Shepstone Mall.</p>
+      </div>
+      <div class="count" id="storeCount">Loading directory…</div>
+    </div>
+
+    <div class="tools">
+      <input id="searchInput" type="search" placeholder="Search stores…" aria-label="Search stores">
+      <select id="categoryFilter" aria-label="Filter by category">
+        <option value="">All categories</option>
+      </select>
+    </div>
+
+    <section class="grid" id="storeGrid" aria-live="polite">
+      <div class="state"><strong>Loading stores</strong>Please wait while we load the directory.</div>
+    </section>
+
+    <a class="back-link" href="index.html">← Return to mall homepage</a>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <strong>Port Shepstone Mall</strong>
+      <span>Shopping · Lifestyle · Community</span>
+      <span>© <span id="year"></span> Port Shepstone Mall</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { supabase } from './js/supabase.js';
+
+    const grid = document.getElementById('storeGrid');
+    const searchInput = document.getElementById('searchInput');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const storeCount = document.getElementById('storeCount');
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    let stores = [];
+
+    function showState(title, message, isError = false) {
+      grid.replaceChildren();
+      const panel = document.createElement('div');
+      panel.className = 'state' + (isError ? ' error' : '');
+      const heading = document.createElement('strong');
+      heading.textContent = title;
+      const description = document.createElement('span');
+      description.textContent = message;
+      panel.append(heading, description);
+      grid.append(panel);
+    }
+
+    function renderStores() {
+      const term = searchInput.value.trim().toLowerCase();
+      const category = categoryFilter.value;
+
+      const filtered = stores.filter(store => {
+        const name = String(store.business_name || '').toLowerCase();
+        const type = String(store.category || '').toLowerCase();
+        const unit = String(store.unit_number || '').toLowerCase();
+        return (!term || name.includes(term) || type.includes(term) || unit.includes(term))
+          && (!category || type === category.toLowerCase());
+      });
+
+      storeCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'store' : 'stores'}`;
+
+      if (!filtered.length) {
+        showState(
+          stores.length ? 'No matching stores' : 'Directory coming soon',
+          stores.length
+            ? 'Try another search or choose a different category.'
+            : 'Confirmed store listings will appear here as they are added by mall management.'
+        );
+        return;
+      }
+
+      grid.replaceChildren();
+
+      filtered.forEach(store => {
+        const card = document.createElement('article');
+        card.className = 'store-card';
+
+        const categoryLabel = document.createElement('span');
+        categoryLabel.className = 'store-category';
+        categoryLabel.textContent = store.category || 'Retail';
+
+        const name = document.createElement('h3');
+        name.textContent = store.business_name || 'Store';
+
+        const unit = document.createElement('div');
+        unit.className = 'unit';
+        unit.textContent = store.unit_number ? `Unit ${store.unit_number}` : 'Visit the mall to find this store';
+
+        card.append(categoryLabel, name, unit);
+        grid.append(card);
+      });
+    }
+
+    async function loadStores() {
+      showState('Loading stores', 'Please wait while we load the directory.');
+      const { data, error } = await supabase
+        .from('public_tenant_directory')
+        .select('business_name, category, unit_number')
+        .order('business_name', { ascending: true });
+
+      if (error) {
+        console.error('Store directory error:', error);
+        storeCount.textContent = 'Directory unavailable';
+        showState(
+          'We could not load the directory',
+          'Please try again later. The mall team can check the directory connection.',
+          true
+        );
+        return;
+      }
+
+      stores = Array.isArray(data) ? data : [];
+
+      const categories = [...new Set(
+        stores.map(store => String(store.category || '').trim()).filter(Boolean)
+      )].sort((a, b) => a.localeCompare(b));
+
+      categoryFilter.replaceChildren();
+      const allOption = document.createElement('option');
+      allOption.value = '';
+      allOption.textContent = 'All categories';
+      categoryFilter.append(allOption);
+
+      categories.forEach(category => {
+        const option = document.createElement('option');
+        option.value = category;
+        option.textContent = category;
+        categoryFilter.append(option);
+      });
+
+      renderStores();
+    }
+
+    searchInput.addEventListener('input', renderStores);
+    categoryFilter.addEventListener('change', renderStores);
+    loadStores();
+  </script>
+</body>
+</html>
