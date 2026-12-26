@@ -397,7 +397,7 @@
         storeCount.textContent = 'Directory unavailable';
         showState(
           'We could not load the directory',
-          'Please try again later. The mall team can check the directory connection.',
+          `Supabase error: ${error.message || 'No message'} | Code: ${error.code || 'not supplied'} | Details: ${error.details || 'none'} | Hint: ${error.hint || 'none'}`,
           true
         );
         return;
