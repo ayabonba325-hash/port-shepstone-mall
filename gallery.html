@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081525">
+<title>Gallery | Port Shepstone Mall</title>
+
+<style>
+:root {
+  --navy:#081525;
+  --navy2:#10243b;
+  --gold:#c9a45c;
+  --light:#f4f6f8;
+  --text:#263548;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:var(--text);line-height:1.7;background:#fff}
+
+header{
+  background:var(--navy);
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px
+}
+.logo{color:#fff;font-size:19px;font-weight:bold;letter-spacing:1px}
+.logo span{color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:17px}
+nav a{color:#fff;text-decoration:none;font-size:13px}
+nav a:hover{color:var(--gold)}
+
+.hero{
+  background:linear-gradient(120deg,rgba(8,21,37,.94),rgba(8,21,37,.65)),
+  url('assets/images/mall-interior.jpg') center/cover;
+  min-height:340px;
+  display:flex;
+  align-items:center;
+  padding:55px 8%;
+  color:#fff
+}
+.hero h1{font-size:clamp(38px,6vw,60px);margin-bottom:12px}
+.hero p{max-width:650px;color:#e1e7ef}
+.gold{color:var(--gold)}
+
+.container{max-width:1250px;margin:auto;padding:65px 7%}
+.eyebrow{color:#a27b36;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:bold}
+h2{color:var(--navy);font-size:30px;margin:8px 0 15px}
+.intro{max-width:760px;color:#657386}
+
+.filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:30px 0
+}
+.filter{
+  border:1px solid #dce1e8;
+  background:#fff;
+  color:var(--navy);
+  padding:10px 19px;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:13px
+}
+.filter.active,.filter:hover{
+  background:var(--navy);
+  color:#fff;
+  border-color:var(--navy)
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px
+}
+.gallery-item{
+  position:relative;
+  overflow:hidden;
+  border-radius:9px;
+  background:#e9edf1;
+  min-height:230px;
+  cursor:pointer
+}
+.gallery-item img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  display:block;
+  transition:transform .4s
+}
+.gallery-item:hover img{transform:scale(1.05)}
+.gallery-item .caption{
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:35px 18px 15px;
+  background:linear-gradient(transparent,rgba(8,21,37,.9));
+  color:white;
+  font-weight:bold
+}
+.gallery-item.hide{display:none}
+
+.viewer{
+  display:none;
+  position:fixed;
+  z-index:1000;
+  inset:0;
+  background:rgba(0,0,0,.94);
+  justify-content:center;
+  align-items:center;
+  padding:25px
+}
+.viewer.show{display:flex}
+.viewer img{
+  max-width:95%;
+  max-height:85vh;
+  object-fit:contain
+}
+.close{
+  position:absolute;
+  top:20px;
+  right:25px;
+  color:white;
+  font-size:35px;
+  background:none;
+  border:0;
+  cursor:pointer
+}
+
+.empty{
+  grid-column:1/-1;
+  padding:35px;
+  background:var(--light);
+  border-radius:9px;
+  color:#657386;
+  text-align:center
+}
+
+footer{
+  background:var(--navy);
+  color:#cbd3dd;
+  padding:35px 7%;
+  text-align:center;
+  font-size:13px
+}
+footer a{color:var(--gold);text-decoration:none}
+
+@media(max-width:850px){
+  .gallery{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:550px){
+  header{padding:18px 5%}
+  nav{gap:11px}
+  nav a{font-size:12px}
+  .container{padding:45px 6%}
+  .gallery{grid-template-columns:1fr}
+  .gallery-item img{height:250px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">PORT SHEPSTONE <span>MALL</span></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="stores.html">Stores</a>
+    <a href="dining.html">Dining</a>
+    <a href="explore.html">Explore</a>
+    <a href="whats-on.html">What's On</a>
+    <a href="transport.html">Transport</a>
+    <a href="facilities.html">Facilities</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="find-us.html">Find Us</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow gold">The mall experience</div>
+    <h1>Our <span class="gold">Gallery</span></h1>
+    <p>Explore the spaces, experiences and lifestyle that make Port Shepstone Mall a destination for the community.</p>
+  </div>
+</section>
+
+<main>
+<section class="container">
+
+  <div class="eyebrow">Discover the mall</div>
+  <h2>Moments at Port Shepstone Mall</h2>
+  <p class="intro">Take a closer look at our shopping environment, dining experiences and everyday mall life.</p>
+
+  <div class="filters">
+    <button class="filter active" data-filter="all">All Photos</button>
+    <button class="filter" data-filter="interior">Mall Interior</button>
+    <button class="filter" data-filter="exterior">Exterior</button>
+    <button class="filter" data-filter="shopping">Shopping</button>
+    <button class="filter" data-filter="dining">Dining</button>
+  </div>
+
+  <div class="gallery">
+
+    <div class="gallery-item" data-category="exterior" onclick="openViewer(this)">
+      <img src="assets/images/mall-exterior.jpg" alt="Port Shepstone Mall exterior">
+      <div class="caption">Mall Exterior</div>
+    </div>
+
+    <div class="gallery-item" data-category="interior" onclick="openViewer(this)">
+      <img src="assets/images/mall-interior.jpg" alt="Mall interior">
+      <div class="caption">Mall Interior</div>
+    </div>
+
+    <div class="gallery-item" data-category="shopping" onclick="openViewer(this)">
+      <img src="assets/images/shopping.jpg" alt="Shopping experience">
+      <div class="caption">Shopping Experience</div>
+    </div>
+
+    <div class="gallery-item" data-category="dining" onclick="openViewer(this)">
+      <img src="assets/images/dining.jpg" alt="Dining experience">
+      <div class="caption">Dining Experience</div>
+    </div>
+
+    <div class="gallery-item" data-category="interior" onclick="openViewer(this)">
+      <img src="assets/images/lifestyle.jpg" alt="Mall lifestyle">
+      <div class="caption">Mall Lifestyle</div>
+    </div>
+
+    <div class="gallery-item" data-category="shopping" onclick="openViewer(this)">
+      <img src="assets/images/collision-1.jpg" alt="Mall shopping">
+      <div class="caption">Discover More</div>
+    </div>
+
+  </div>
+
+  <div class="empty" id="empty" style="display:none">
+    More photographs in this category will be added soon.
+  </div>
+
+</section>
+</main>
+
+<div class="viewer" id="viewer" onclick="closeViewer()">
+  <button class="close" aria-label="Close image">&times;</button>
+  <img id="viewerImage" src="" alt="Gallery photograph">
+</div>
+
+<footer>
+  <p><strong>PORT SHEPSTONE MALL</strong></p>
+  <p>Shopping. Lifestyle. Connection.</p>
+  <p style="margin-top:12px">
+    <a href="index.html">Home</a> ·
+    <a href="stores.html">Stores</a> ·
+    <a href="find-us.html">Find Us</a> ·
+    <a href="contact.html">Contact</a>
+  </p>
+  <p style="margin-top:15px">© 2026 Port Shepstone Mall. All rights reserved.</p>
+</footer>
+
+<script>
+const filters=document.querySelectorAll('.filter');
+const items=document.querySelectorAll('.gallery-item');
+const empty=document.getElementById('empty');
+
+filters.forEach(button=>{
+  button.addEventListener('click',()=>{
+    filters.forEach(b=>b.classList.remove('active'));
+    button.classList.add('active');
+
+    const category=button.dataset.filter;
+    let visible=0;
+
+    items.forEach(item=>{
+      const show=category==='all'||item.dataset.category===category;
+      item.classList.toggle('hide',!show);
+      if(show) visible++;
+    });
+
+    empty.style.display=visible===0?'block':'none';
+  });
+});
+
+function openViewer(item){
+  const image=item.querySelector('img');
+  document.getElementById('viewerImage').src=image.src;
+  document.getElementById('viewer').classList.add('show');
+}
+
+function closeViewer(){
+  document.getElementById('viewer').classList.remove('show');
+  document.getElementById('viewerImage').src='';
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') closeViewer();
+});
+</script>
+
+</body>
+</html>
