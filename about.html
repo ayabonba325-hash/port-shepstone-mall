@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#092b3b">
+<meta name="description" content="Discover the story behind Port Shepstone Mall, a connected retail and transport destination on the KwaZulu-Natal South Coast.">
+<title>Our Story | Port Shepstone Mall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#092b3b;--navy-light:#12475a;--teal:#087e83;--aqua:#b8e3dc;--gold:#d6ae70;--cream:#f7f5ef;--white:#fff;--ink:#18323b;--muted:#73838a;--line:rgba(9,43,59,.12);--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:var(--sans);color:var(--ink);background:var(--cream);overflow-x:hidden}a{text-decoration:none;color:inherit}.container{width:min(1200px,90%);margin:auto}.topbar{background:var(--navy);color:#e8f3ef;padding:10px 5%;display:flex;justify-content:center;text-align:center;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
+header{position:absolute;top:35px;left:0;width:100%;z-index:100;padding:22px 5%;color:white;transition:.35s ease}header.scrolled{position:fixed;top:0;background:rgba(9,43,59,.97);backdrop-filter:blur(15px);padding:14px 5%;box-shadow:0 8px 30px rgba(0,0,0,.12)}.nav-inner{max-width:1350px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:30px}.logo{display:flex;flex-direction:column;line-height:1}.logo-main{font-size:22px;font-weight:800;letter-spacing:2px}.logo-sub{font-size:8px;letter-spacing:4px;margin-top:7px;color:var(--gold)}.nav-links{display:flex;align-items:center;gap:24px;list-style:none}.nav-links a{font-size:11px;font-weight:600;color:rgba(255,255,255,.9);transition:.25s}.nav-links a:hover,.nav-links a.active{color:var(--gold)}.nav-contact{border:1px solid rgba(255,255,255,.55);padding:13px 20px;border-radius:2px}.menu-toggle{display:none;border:1px solid rgba(255,255,255,.5);background:transparent;color:white;padding:9px 13px;cursor:pointer;font:inherit}
+.hero{min-height:680px;height:82vh;max-height:850px;position:relative;display:flex;align-items:center;color:white;background:linear-gradient(90deg,rgba(4,25,37,.91),rgba(4,25,37,.58) 58%,rgba(4,25,37,.32)),linear-gradient(0deg,rgba(4,25,37,.45),transparent 60%),url("assets/images/mall-exterior.jpg") center/cover no-repeat;background-color:var(--navy)}.hero-content{width:min(1200px,90%);margin:auto;position:relative;z-index:2;padding-top:65px}.hero-label{display:inline-flex;align-items:center;gap:12px;color:var(--aqua);font-size:11px;text-transform:uppercase;letter-spacing:4px;font-weight:700}.hero-label:before{content:"";width:35px;height:1px;background:var(--gold)}.hero h1{font-family:var(--serif);font-size:clamp(55px,8.5vw,105px);line-height:1.02;max-width:900px;font-weight:500;margin:28px 0;letter-spacing:-2px}.hero h1 span{color:var(--aqua);font-style:italic}.hero-description{max-width:560px;font-size:14px;line-height:1.9;color:rgba(255,255,255,.84)}.hero-bottom{position:absolute;z-index:3;bottom:30px;left:5%;right:5%;display:flex;justify-content:space-between;gap:15px;font-size:10px;color:rgba(255,255,255,.7);letter-spacing:2px;text-transform:uppercase}
+.eyebrow{color:var(--teal);text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:800}.heading{font-family:var(--serif);font-size:clamp(34px,5vw,57px);line-height:1.13;font-weight:600;color:var(--navy);margin-top:14px}.intro{padding:110px 0;background:var(--cream)}.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}.intro-copy p,.body-copy p{margin-top:22px;line-height:2;font-size:14px;color:var(--muted)}.photo-frame{min-height:440px;position:relative;background:linear-gradient(135deg,#17495a,#087e83);overflow:hidden}.photo-frame img{width:100%;height:100%;min-height:440px;object-fit:cover;display:block}.photo-note{position:absolute;bottom:18px;left:18px;right:18px;background:rgba(6,30,42,.86);color:white;padding:13px 16px;font-size:11px;line-height:1.6;letter-spacing:.3px}
+.stats{background:var(--aqua);padding:48px 0}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}.stat{text-align:center;padding:12px;border-right:1px solid rgba(9,43,59,.18)}.stat:last-child{border:0}.stat strong{font-family:var(--serif);font-size:clamp(30px,4vw,43px);color:var(--navy);font-weight:600}.stat span{display:block;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--navy-light);margin-top:7px;font-weight:700}
+.vision{padding:110px 0;background:white}.vision-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}.side-note{border-left:2px solid var(--gold);padding:8px 0 8px 24px;color:var(--muted);font-size:14px;line-height:2}.side-note strong{display:block;font-family:var(--serif);font-size:27px;color:var(--navy);font-weight:500;margin-bottom:12px}.body-copy p:first-child{margin-top:0}
+.levels{padding:110px 0;background:var(--navy);color:white}.levels .eyebrow{color:var(--gold)}.levels .heading{color:white}.section-intro{max-width:650px;color:rgba(255,255,255,.68);line-height:1.9;font-size:14px;margin-top:18px}.level-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:55px}.level-card{border:1px solid rgba(255,255,255,.16);padding:30px 27px;background:rgba(255,255,255,.035);min-height:265px}.level-number{font-family:var(--serif);font-size:44px;color:var(--gold)}.level-card h3{font-family:var(--serif);font-size:25px;font-weight:500;margin:13px 0}.level-card p{color:rgba(255,255,255,.68);font-size:13px;line-height:1.9}
+.impact{padding:110px 0;background:#e9eee9}.impact-grid{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}.impact-panel{background:var(--teal);color:white;padding:42px}.impact-panel .big{font-family:var(--serif);font-size:clamp(48px,6vw,70px);line-height:1}.impact-panel p{font-size:13px;line-height:1.9;color:rgba(255,255,255,.8);margin-top:15px}.impact-list{margin-top:25px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.impact-item{border-top:1px solid rgba(255,255,255,.3);padding-top:13px}.impact-item strong{display:block;font-size:17px}.impact-item span{font-size:10px;color:rgba(255,255,255,.7);letter-spacing:1px;text-transform:uppercase}
+.timeline{padding:110px 0;background:white}.timeline-list{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.timeline-item{border-top:2px solid var(--gold);padding-top:20px}.timeline-year{font-family:var(--serif);font-size:30px;color:var(--teal)}.timeline-item h3{font-size:14px;color:var(--navy);margin:12px 0}.timeline-item p{font-size:12px;line-height:1.8;color:var(--muted)}
+.closing{background:var(--teal);color:white;padding:90px 0}.closing-grid{display:grid;grid-template-columns:1fr auto;gap:35px;align-items:center}.closing .eyebrow{color:var(--aqua)}.closing h2{font-family:var(--serif);font-size:clamp(35px,5vw,58px);font-weight:500;margin-top:15px}.closing p{color:rgba(255,255,255,.8);font-size:13px;line-height:1.8;margin-top:14px}.btn{display:inline-flex;justify-content:center;align-items:center;padding:16px 25px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:var(--gold);color:var(--navy);transition:.3s}.btn:hover{background:white;transform:translateY(-3px)}
+footer{background:#061e2a;color:white;padding:70px 0 25px}.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:55px}.footer-brand p{color:rgba(255,255,255,.58);font-size:12px;line-height:1.9;margin-top:20px;max-width:270px}.footer-column h4{color:var(--gold);font-size:10px;text-transform:uppercase;letter-spacing:2px;margin-bottom:20px}.footer-column a,.footer-column p{display:block;color:rgba(255,255,255,.68);font-size:11px;margin:12px 0;line-height:1.7}.footer-column a:hover{color:var(--aqua)}.footer-bottom{border-top:1px solid rgba(255,255,255,.13);padding-top:22px;display:flex;justify-content:space-between;gap:20px;color:rgba(255,255,255,.45);font-size:10px}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .75s ease,transform .75s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.nav-links{gap:13px}.nav-links a{font-size:10px}.footer-grid{grid-template-columns:1fr 1fr}.vision-grid,.impact-grid{gap:40px}}
+@media(max-width:700px){.topbar{font-size:8px;letter-spacing:1px}header{top:32px;padding:18px 5%}header.scrolled{padding:14px 5%}.logo-main{font-size:19px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--navy);padding:25px 7%;flex-direction:column;align-items:flex-start;gap:22px}.nav-links.open{display:flex}.nav-links a{font-size:12px}.hero{min-height:650px;height:85vh;background-position:58% center}.hero h1{font-size:clamp(50px,13vw,76px);letter-spacing:-1px}.hero-description{font-size:13px}.hero-bottom{font-size:8px;letter-spacing:1px}.intro,.vision,.levels,.impact,.timeline{padding:78px 0}.intro-grid,.vision-grid,.impact-grid{grid-template-columns:1fr;gap:38px}.photo-frame,.photo-frame img{min-height:320px}.stats{padding:32px 0}.stats-grid{grid-template-columns:1fr 1fr;row-gap:22px}.stat:nth-child(2){border-right:0}.level-grid{grid-template-columns:1fr;gap:12px;margin-top:38px}.level-card{min-height:0}.timeline-list{grid-template-columns:1fr 1fr;row-gap:35px}.closing{padding:70px 0}.closing-grid{grid-template-columns:1fr}.closing .btn{width:fit-content}.footer-grid{grid-template-columns:1fr 1fr;gap:30px 18px}.footer-bottom{flex-direction:column}}
+@media(max-width:380px){.timeline-list,.footer-grid{grid-template-columns:1fr}.hero h1{font-size:47px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="topbar">A destination for shopping, connection and everyday experiences</div>
+<header id="header">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-main">PORT SHEPSTONE</span><span class="logo-sub">MALL · SOUTH COAST</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li><li><a href="about.html" class="active">Our Story</a></li><li><a href="stores.html">Stores</a></li><li><a href="dining.html">Dining</a></li><li><a href="explore.html">Explore</a></li><li><a href="whats-on.html">What's On</a></li><li><a href="location.html">Find Us</a></li><li><a href="contact.html" class="nav-contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-label">Our story · Port Shepstone</div>
+    <h1>More than a mall.<br><span>A new connection.</span></h1>
+    <p class="hero-description">A landmark destination shaped around the movement of people, the needs of local businesses and the everyday life of the KwaZulu-Natal South Coast.</p>
+  </div>
+  <div class="hero-bottom"><span>Port Shepstone · KwaZulu-Natal</span><span>Connected to the community ↓</span></div>
+</section>
+<section class="intro">
+  <div class="container intro-grid">
+    <div class="intro-copy reveal">
+      <div class="eyebrow">A landmark in the heart of town</div>
+      <h2 class="heading">A vision brought<br>to life.</h2>
+      <p>Port Shepstone Mall is a R550 million, four-level retail and transport development in the heart of Port Shepstone. Built on the former Port Shepstone Taxi Rank site along Nelson Mandela Drive, it brings shopping, essential services and public transport together in one connected destination.</p>
+      <p>The development reimagines an important part of the town centre as a place where people can move, meet, shop and access everyday services with greater convenience.</p>
+    </div>
+    <div class="photo-frame reveal">
+      <!-- Add your approved mall exterior photograph as assets/images/mall-exterior.jpg -->
+      <img src="assets/images/mall-exterior.jpg" alt="Exterior of Port Shepstone Mall">
+      <div class="photo-note">Mall exterior photograph · Replace this image with your approved photograph named mall-exterior.jpg in assets/images/.</div>
+    </div>
+  </div>
+</section>
+<section class="stats">
+  <div class="container stats-grid">
+    <div class="stat reveal"><strong>R550m</strong><span>Development investment</span></div>
+    <div class="stat reveal"><strong>23,890m²</strong><span>Approximate retail GLA</span></div>
+    <div class="stat reveal"><strong>4</strong><span>Connected levels</span></div>
+    <div class="stat reveal"><strong>700</strong><span>Reported permanent roles</span></div>
+  </div>
+</section>
+<section class="vision">
+  <div class="container vision-grid">
+    <div class="reveal">
+      <div class="eyebrow">Designed with purpose</div>
+      <h2 class="heading">A place shaped<br>around connection.</h2>
+    </div>
+    <div class="body-copy reveal">
+      <p>Set at the corner of Nelson Mandela Drive and Ryder Street, near the western entrance to the Port Shepstone CBD, the project was planned to work with the natural slope of its site. Its layout brings retail activity and public transport into a single, integrated development.</p>
+      <p>The mall is owned by Ray Nkonyeni Local Municipality, with Retail Shop Space as landlord. The project was financed through Nedbank CIB Property Finance and client equity, including funding allocated to the transport hub.</p>
+      <p>Winterbach Pretorius Letele Architects designed the development, with construction delivered by Top Dog Construction and Construction ID.</p>
+    </div>
+  </div>
+</section>
+<section class="levels">
+  <div class="container">
+    <div class="eyebrow reveal">Four levels · One destination</div>
+    <h2 class="heading reveal">Every level has<br>a role to play.</h2>
+    <p class="section-intro reveal">The development brings transport, retail and parking together, creating a connected experience for commuters, shoppers, businesses and visitors.</p>
+    <div class="level-grid">
+      <article class="level-card reveal"><div class="level-number">00</div><h3>Transport hub</h3><p>The ground transport level includes active and long-term taxi bays, bus parking, vendor points and a satellite SAPS office, connecting the mall with the town's movement network.</p></article>
+      <article class="level-card reveal"><div class="level-number">01–02</div><h3>Retail & experiences</h3><p>Retail floors bring together groceries, fashion, banking, pharmacies, food and dining, communal seating and an amphitheatre, alongside space for local enterprise.</p></article>
+      <article class="level-card reveal"><div class="level-number">03</div><h3>Rooftop parking</h3><p>The upper level provides more than 400 parking bays, with vehicle access via a ramp from Ryder Street, separate from the taxi facilities below.</p></article>
+    </div>
+  </div>
+</section>
+<section class="impact">
+  <div class="container impact-grid">
+    <div class="reveal">
+      <div class="eyebrow">Opportunity and local enterprise</div>
+      <h2 class="heading">More than a place<br>to shop.</h2>
+      <div class="body-copy">
+        <p>The mall was developed with an ambition to contribute to the local economy and create opportunities. Project reporting recorded more than 1,100 construction jobs and around 700 permanent roles.</p>
+        <p>Its retail mix includes well-known national names such as Shoprite, Clicks, Dis-Chem and Boxer, as well as banks, fashion retailers, food outlets and services. The opening of Boxer's 500th South African store was among the development's notable milestones.</p>
+        <p>Flair Designers Emporium provides space for small, medium and micro enterprises, supporting local creativity and business participation.</p>
+      </div>
+    </div>
+    <div class="impact-panel reveal">
+      <div class="big">A place for<br>possibility.</div>
+      <p>From large retailers and essential services to emerging local businesses, the mall brings different parts of the South Coast economy into one shared destination.</p>
+      <div class="impact-list">
+        <div class="impact-item"><strong>1,100+</strong><span>Construction jobs reported</span></div>
+        <div class="impact-item"><strong>~700</strong><span>Permanent roles reported</span></div>
+        <div class="impact-item"><strong>Local</strong><span>Enterprise opportunities</span></div>
+        <div class="impact-item"><strong>Connected</strong><span>Retail and transport</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="timeline">
+  <div class="container">
+    <div class="eyebrow reveal">The journey so far</div>
+    <h2 class="heading reveal">A new chapter<br>for Port Shepstone.</h2>
+    <div class="timeline-list">
+      <article class="timeline-item reveal"><div class="timeline-year">2024</div><h3>Doors open</h3><p>Port Shepstone Mall opened to the public in late October 2024, introducing a new retail and transport destination to the town.</p></article>
+      <article class="timeline-item reveal"><div class="timeline-year">15 Nov 2024</div><h3>Official celebration</h3><p>The development was formally celebrated with a ribbon-cutting ceremony, marking an important milestone for the project.</p></article>
+      <article class="timeline-item reveal"><div class="timeline-year">2026</div><h3>Recognition</h3><p>The mall received third place in the Shopping Centre and Mall category of the 2026 Best of South Africa awards.</p></article>
+      <article class="timeline-item reveal"><div class="timeline-year">Nov 2026</div><h3>Growing retail mix</h3><p>Mamta's Boutique opened on Level 1, adding another fashion destination to the mall's evolving retail offering.</p></article>
+    </div>
+  </div>
+</section>
+<section class="closing">
+  <div class="container closing-grid">
+    <div class="reveal"><div class="eyebrow">Part of Port Shepstone's story</div><h2>Connected to the community.</h2><p>Whether you're visiting for shopping, a meal, essential services or your daily commute, Port Shepstone Mall welcomes you.</p></div>
+    <div class="reveal"><a href="location.html" class="btn">Plan your visit ↗</a></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><a href="index.html" class="logo"><span class="logo-main">PORT SHEPSTONE</span><span class="logo-sub">MALL · SOUTH COAST</span></a><p>A destination for shopping, dining, connection and everyday experiences on the KwaZulu-Natal South Coast.</p></div>
+      <div class="footer-column"><h4>Discover</h4><a href="about.html">Our Story</a><a href="stores.html">Stores</a><a href="dining.html">Dining</a><a href="explore.html">Explore</a></div>
+      <div class="footer-column"><h4>Information</h4><a href="whats-on.html">What's On</a><a href="location.html">Find Us</a><a href="contact.html">Contact</a></div>
+      <div class="footer-column"><h4>Visit us</h4><p>Nelson Mandela Drive & Ryder Street<br>Port Shepstone, KwaZulu-Natal, 4240</p><a href="tel:0611447755">061 144 7755</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year"></span> Port Shepstone Mall. All rights reserved.</span><span>Designed with purpose.</span></div>
+  </div>
+</footer>
+<script>
+const header=document.getElementById("header");
+const menuToggle=document.getElementById("menuToggle");
+const navLinks=document.getElementById("navLinks");
+window.addEventListener("scroll",()=>header.classList.toggle("scrolled",window.scrollY>70));
+menuToggle.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuToggle.setAttribute("aria-expanded",open);menuToggle.textContent=open?"✕":"☰";});
+navLinks.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{navLinks.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.textContent="☰";}));
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
