@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081525">
+<title>Facilities | Port Shepstone Mall</title>
+
+<style>
+:root{
+  --navy:#081525;
+  --navy2:#10243b;
+  --gold:#c9a45c;
+  --light:#f4f6f8;
+  --text:#263548;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  color:var(--text);
+  line-height:1.7;
+  background:#fff;
+}
+header{
+  background:var(--navy);
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo{
+  color:#fff;
+  font-size:19px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+.logo span{color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:17px}
+nav a{
+  color:#fff;
+  text-decoration:none;
+  font-size:13px;
+}
+nav a:hover{color:var(--gold)}
+
+.hero{
+  background:
+  linear-gradient(120deg,rgba(8,21,37,.95),rgba(8,21,37,.68)),
+  url('assets/images/mall-interior.jpg') center/cover;
+  min-height:350px;
+  display:flex;
+  align-items:center;
+  padding:55px 8%;
+  color:#fff;
+}
+.hero h1{
+  font-size:clamp(38px,6vw,60px);
+  margin-bottom:12px;
+}
+.hero p{max-width:650px;color:#e1e7ef}
+.gold{color:var(--gold)}
+
+.container{
+  max-width:1150px;
+  margin:auto;
+  padding:65px 7%;
+}
+.eyebrow{
+  color:#a27b36;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:12px;
+  font-weight:bold;
+}
+h2{
+  color:var(--navy);
+  font-size:30px;
+  margin:8px 0 15px;
+}
+.intro{max-width:780px;color:#657386}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(235px,1fr));
+  gap:22px;
+  margin-top:32px;
+}
+.card{
+  background:#fff;
+  border:1px solid #e6eaf0;
+  border-radius:10px;
+  padding:27px;
+  box-shadow:0 8px 25px rgba(8,21,37,.05);
+  transition:transform .2s,box-shadow .2s;
+}
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 30px rgba(8,21,37,.1);
+}
+.icon{
+  width:52px;
+  height:52px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  background:#f5f1e8;
+  font-size:25px;
+  margin-bottom:17px;
+}
+.card h3{color:var(--navy);margin-bottom:9px}
+.card p{font-size:14px;color:#667487}
+
+.note{
+  background:#f5f1e8;
+  border-left:4px solid var(--gold);
+  border-radius:5px;
+  padding:23px;
+  margin-top:35px;
+}
+.note h3{color:var(--navy);margin-bottom:7px}
+
+.visit{
+  background:var(--navy);
+  color:#fff;
+  padding:45px;
+  border-radius:12px;
+  margin-top:55px;
+}
+.visit h2{color:#fff}
+.visit p{color:#d0d8e2;max-width:650px}
+.btn{
+  display:inline-block;
+  margin-top:20px;
+  padding:12px 23px;
+  background:var(--gold);
+  color:var(--navy);
+  text-decoration:none;
+  font-weight:bold;
+  border-radius:4px;
+  font-size:13px;
+}
+.btn:hover{opacity:.9}
+
+footer{
+  background:var(--navy);
+  color:#cbd3dd;
+  padding:35px 7%;
+  text-align:center;
+  font-size:13px;
+}
+footer a{color:var(--gold);text-decoration:none}
+
+@media(max-width:600px){
+  header{padding:18px 5%}
+  nav{gap:11px}
+  nav a{font-size:12px}
+  .container{padding:45px 6%}
+  .visit{padding:28px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">PORT SHEPSTONE <span>MALL</span></div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="stores.html">Stores</a>
+    <a href="dining.html">Dining</a>
+    <a href="explore.html">Explore</a>
+    <a href="whats-on.html">What's On</a>
+    <a href="transport.html">Transport</a>
+    <a href="facilities.html">Facilities</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="find-us.html">Find Us</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow gold">Your mall experience</div>
+    <h1>Mall <span class="gold">Facilities</span></h1>
+    <p>Explore the services and visitor amenities that help make every visit to Port Shepstone Mall convenient and enjoyable.</p>
+  </div>
+</section>
+
+<main>
+
+<section class="container">
+
+  <div class="eyebrow">Visitor information</div>
+  <h2>Everything in one destination</h2>
+  <p class="intro">
+    Port Shepstone Mall brings together shopping, dining and everyday convenience. Discover the facilities and services available to visitors.
+  </p>
+
+  <div class="grid">
+
+    <article class="card">
+      <div class="icon">🅿️</div>
+      <h3>Parking</h3>
+      <p>Plan your visit and check the available parking arrangements when arriving at the mall.</p>
+    </article>
+
+    <article class="card">
+      <div class="icon">🚻</div>
+      <h3>Restrooms</h3>
+      <p>Visitor restroom facilities support convenience throughout your shopping experience.</p>
+    </article>
+
+    <article class="card">
+      <div class="icon">♿</div>
+      <h3>Accessibility</h3>
+      <p>Visitors requiring accessible facilities are encouraged to contact mall management for assistance and facility information.</p>
+    </article>
+
+    <article class="card">
+      <div class="icon">🛍️</div>
+      <h3>Shopping</h3>
+      <p>Explore a range of retail stores offering products and services for everyday needs.</p>
+    </article>
+
+    <article class="card">
+      <div class="icon">🍽️</div>
+      <h3>Dining</h3>
+      <p>Discover food and dining options available at the mall.</p>
+      <a href="dining.html" class="btn">Explore dining</a>
+    </article>
+
+    <article class="card">
+      <div class="icon">📍</div>
+      <h3>Information & Assistance</h3>
+      <p>For enquiries about mall facilities, services or visitor assistance, contact the mall directly.</p>
+      <a href="contact.html" class="btn">Contact us</a>
+    </article>
+
+  </div>
+
+  <div class="note">
+    <h3>Need assistance during your visit?</h3>
+    <p>For confirmation of specific facilities, accessibility arrangements, parking information or other visitor services, please contact mall management.</p>
+  </div>
+
+  <div class="visit">
+    <div class="eyebrow gold">Plan your visit</div>
+    <h2>We look forward to welcoming you</h2>
+    <p>Find your way to Port Shepstone Mall and discover everything the destination has to offer.</p>
+    <a href="find-us.html" class="btn">Find the mall →</a>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <p><strong>PORT SHEPSTONE MALL</strong></p>
+  <p>Shopping. Lifestyle. Connection.</p>
+  <p style="margin-top:12px">
+    <a href="index.html">Home</a> ·
+    <a href="stores.html">Stores</a> ·
+    <a href="find-us.html">Find Us</a> ·
+    <a href="contact.html">Contact</a>
+  </p>
+  <p style="margin-top:15px">© 2026 Port Shepstone Mall. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
