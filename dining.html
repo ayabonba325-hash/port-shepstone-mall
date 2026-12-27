@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081b2a">
+  <meta name="description" content="Discover dining and food outlets at Port Shepstone Mall on the KwaZulu-Natal South Coast.">
+  <title>Dining | Port Shepstone Mall</title>
+  <style>
+    :root{
+      --navy:#081b2a;--navy2:#102b3c;--teal:#167d83;--aqua:#dff1ed;
+      --gold:#c7a56a;--cream:#f7f5ef;--ink:#18313d;--muted:#667780;
+      --white:#fff;--line:#e4e9e6;--shadow:0 18px 48px rgba(8,27,42,.10);
+      --serif:Georgia,"Times New Roman",serif;
+      --sans:Arial,Helvetica,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.65}
+    a{color:inherit}
+    .site-header{position:sticky;top:0;z-index:50;background:rgba(8,27,42,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.10)}
+    .nav-wrap{max-width:1200px;margin:auto;padding:0 5%;min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{text-decoration:none;color:#fff;display:flex;flex-direction:column;line-height:1}
+    .brand-main{font-family:var(--serif);font-size:25px;letter-spacing:1.8px}
+    .brand-sub{font-size:9px;letter-spacing:3.4px;color:var(--gold);margin-top:8px;text-transform:uppercase}
+    .nav-links{display:flex;align-items:center;gap:25px}
+    .nav-links a{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;text-decoration:none;color:#e8efee;transition:color .2s}
+    .nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--gold)}
+    .nav-contact{border:1px solid var(--gold);padding:11px 16px}
+    .menu-toggle{display:none;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;padding:9px 12px;font-size:19px}
+    .hero{min-height:500px;position:relative;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,rgba(5,20,31,.91),rgba(5,20,31,.64) 54%,rgba(5,20,31,.22)),url("assets/images/mall-exterior.jpg") center/cover no-repeat}
+    .hero:after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,rgba(8,27,42,.34))}
+    .hero-inner{width:min(1100px,90%);margin:auto;position:relative;z-index:1;padding:90px 0}
+    .eyebrow{color:var(--gold);font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:bold}
+    h1,h2,h3{font-family:var(--serif);font-weight:400}
+    h1{font-size:clamp(48px,7vw,82px);line-height:1.03;color:#fff;max-width:700px;margin:18px 0}
+    .hero p{max-width:570px;color:#e6eeee;font-size:16px;margin:0 0 28px}
+    .gold-rule{width:58px;height:2px;background:var(--gold);margin:25px 0}
+    .button{display:inline-block;text-decoration:none;background:var(--gold);color:var(--navy);padding:14px 22px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:bold;transition:transform .2s,background .2s}
+    .button:hover{transform:translateY(-2px);background:#ddc18e}
+    .section{padding:88px 5%}
+    .container{max-width:1120px;margin:auto}
+    .intro{text-align:center;max-width:760px;margin:0 auto 48px}
+    .intro h2{font-size:clamp(34px,4vw,49px);line-height:1.13;color:var(--navy);margin:12px 0}
+    .intro p{color:var(--muted);margin:0}
+    .eyebrow.dark{color:var(--teal)}
+    .dining-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .dining-card{background:#fff;border:1px solid var(--line);box-shadow:0 8px 26px rgba(8,27,42,.045);display:flex;flex-direction:column;min-height:100%;transition:transform .25s,box-shadow .25s}
+    .dining-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .card-top{height:155px;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;background:linear-gradient(135deg,var(--navy),var(--navy2));position:relative;overflow:hidden}
+    .card-top:before,.card-top:after{content:"";position:absolute;border:1px solid rgba(199,165,106,.28);border-radius:50%;width:190px;height:190px}
+    .card-top:before{left:-95px;top:-120px}.card-top:after{right:-110px;bottom:-145px}
+    .card-monogram{position:relative;z-index:1;color:#fff;font-family:var(--serif);font-size:29px;letter-spacing:1px}
+    .card-body{padding:24px;display:flex;flex-direction:column;flex:1}
+    .category{color:var(--teal);font-size:10px;letter-spacing:1.8px;text-transform:uppercase;font-weight:bold}
+    .card-body h3{font-size:27px;color:var(--navy);line-height:1.15;margin:9px 0}
+    .card-body p{font-size:13px;color:var(--muted);margin:0 0 15px}
+    .shop{font-size:12px;color:#435b64;margin-top:auto;padding-top:12px}
+    .card-link{display:inline-block;margin-top:17px;color:var(--teal);font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;text-decoration:none}
+    .card-link:hover{text-decoration:underline}
+    .info-strip{background:var(--navy);color:#fff;padding:58px 5%}
+    .info-inner{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr;gap:55px;align-items:center}
+    .info-inner h2{font-size:clamp(32px,4vw,46px);line-height:1.12;margin:10px 0 16px}
+    .info-inner p{color:#c9d5d8;font-size:14px;margin:0}
+    .info-note{border-left:2px solid var(--gold);padding:8px 0 8px 24px;color:#dce5e5;font-size:13px}
+    .visit-panel{background:var(--aqua);padding:65px 5%;text-align:center}
+    .visit-panel h2{font-size:clamp(32px,4vw,45px);color:var(--navy);margin:8px 0 12px}
+    .visit-panel p{color:#526a70;max-width:650px;margin:0 auto 24px;font-size:14px}
+    .visit-panel .button{background:var(--navy);color:#fff}
+    footer{background:#061521;color:#d7e0e1;padding:55px 5% 22px}
+    .footer-grid{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:45px}
+    .footer-brand{font-family:var(--serif);font-size:24px;color:#fff;letter-spacing:1px}
+    footer p{font-size:12px;color:#aebdc1;max-width:340px}
+    .footer-column h4{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin:5px 0 17px}
+    .footer-column a{display:block;text-decoration:none;color:#c6d2d4;font-size:12px;margin:9px 0}
+    .footer-column a:hover{color:var(--gold)}
+    .footer-bottom{max-width:1120px;margin:35px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:10px;color:#82959b;display:flex;justify-content:space-between;gap:20px}
+    @media(max-width:900px){.nav-links{gap:14px}.nav-links a{font-size:10px}.dining-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:700px){
+      .nav-wrap{min-height:72px}.menu-toggle{display:block}
+      .nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--navy);padding:18px 5% 25px;flex-direction:column;align-items:stretch;gap:0;border-top:1px solid rgba(255,255,255,.12)}
+      .nav-links.open{display:flex}.nav-links a{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:11px}
+      .nav-contact{border:0;padding:13px 0}.hero{min-height:470px}.hero-inner{padding:75px 0}.hero p{font-size:14px}
+      .section{padding:65px 5%}.dining-grid{grid-template-columns:1fr;gap:17px}.card-top{height:130px}
+      .info-inner{grid-template-columns:1fr;gap:25px}.info-note{padding-left:18px}
+      .footer-grid{grid-template-columns:1fr;gap:25px}.footer-bottom{flex-direction:column;gap:8px}
+    }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html" aria-label="Port Shepstone Mall home">
+      <span class="brand-main">PORT SHEPSTONE</span>
+      <span class="brand-sub">M A L L</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">Our Story</a>
+      <a href="stores.html">Stores</a>
+      <a href="dining.html" aria-current="page">Dining</a>
+      <a href="whats-on.html">What's On</a>
+      <a href="explore.html">Explore</a>
+      <a href="find-us.html">Find Us</a>
+      <a class="nav-contact" href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">A taste of the South Coast</div>
+      <h1>Good food.<br>Good company.</h1>
+      <div class="gold-rule"></div>
+      <p>Take a break from the day, meet over a meal or treat yourself to something sweet. Discover dining options at Port Shepstone Mall.</p>
+      <a class="button" href="#dining-options">Explore dining</a>
+    </div>
+  </section>
+
+  <section class="section" id="dining-options">
+    <div class="container">
+      <div class="intro">
+        <div class="eyebrow dark">Find your flavour</div>
+        <h2>Something for every appetite</h2>
+        <p>From familiar favourites and freshly prepared meals to pizza and indulgent desserts, explore the food outlets identified at Port Shepstone Mall. Shop details are included where publicly verified.</p>
+      </div>
+
+      <div class="dining-grid">
+        <article class="dining-card">
+          <div class="card-top"><div class="card-monogram">McDonald's</div></div>
+          <div class="card-body">
+            <div class="category">Burgers · Fast food</div>
+            <h3>McDonald's</h3>
+            <p>A familiar stop for burgers, fries, breakfast favourites, drinks and quick meals while you shop.</p>
+            <div class="shop">Shop 112</div>
+            <a class="card-link" href="https://www.outandaboutsa.co.za/place/kzn/mcdonalds-port-shepstone-mall/" target="_blank" rel="noopener">Branch information ↗</a>
+          </div>
+        </article>
+
+        <article class="dining-card">
+          <div class="card-top"><div class="card-monogram">KFC</div></div>
+          <div class="card-body">
+            <div class="category">Chicken · Fast food</div>
+            <h3>KFC</h3>
+            <p>Chicken meals, burgers, wings and shareable options for a quick bite or a meal with family and friends.</p>
+            <div class="shop">Port Shepstone Mall · Ryder Street</div>
+            <a class="card-link" href="https://www.kfc.co.za/" target="_blank" rel="noopener">KFC South Africa ↗</a>
+          </div>
+        </article>
+
+        <article class="dining-card">
+          <div class="card-top"><div class="card-monogram">Debonairs Pizza</div></div>
+          <div class="card-body">
+            <div class="category">Pizza · Takeaway</div>
+            <h3>Debonairs Pizza</h3>
+            <p>Speciality pizzas, the signature Triple-Decker range, wraps and sides. A convenient choice for sharing.</p>
+            <div class="shop">Shop 129 &amp; 129A</div>
+            <a class="card-link" href="https://locations.debonairspizza.co.za/restaurants-PortShepstoneMall-DebonairsPizzaPortShepstoneMall" target="_blank" rel="noopener">Official branch details ↗</a>
+          </div>
+        </article>
+
+        <article class="dining-card">
+          <div class="card-top"><div class="card-monogram">HUNGRY LION</div></div>
+          <div class="card-body">
+            <div class="category">Chicken · Quick meals</div>
+            <h3>Hungry Lion</h3>
+            <p>Chicken meals, burgers, wings, chips and bucket options for individuals, families and groups.</p>
+            <div class="shop">Port Shepstone Mall · Ryder Street</div>
+            <a class="card-link" href="https://stores.hungrylion.co.za/details/port-shepstone-mall" target="_blank" rel="noopener">Official store details ↗</a>
+          </div>
+        </article>
+
+        <article class="dining-card">
+          <div class="card-top"><div class="card-monogram">Milky Lane</div></div>
+          <div class="card-body">
+            <div class="category">Desserts · Waffles · Ice cream</div>
+            <h3>Milky Lane</h3>
+            <p>Waffles, sundaes, milkshakes and creamy ice-cream treats. A sweet stop for a little indulgence.</p>
+            <div class="shop">Shop 135A</div>
+            <a class="card-link" href="https://locations.milkylane.co.za/restaurants-PortShepstoneShoppingMall-MilkyLanePortShepstoneMall" target="_blank" rel="noopener">Official branch details ↗</a>
+          </div>
+        </article>
+
+        <article class="dining-card">
+          <div class="card-top"><div class="card-monogram">BREYANI KING</div></div>
+          <div class="card-body">
+            <div class="category">Breyani · Curry · Meals</div>
+            <h3>Breyani King</h3>
+            <p>A local mall dining option listed for breyani, curry-style meals and takeaway favourites.</p>
+            <div class="shop">Shop 124</div>
+            <a class="card-link" href="https://restaurantguru.com/Breyani-King-Port-Shepstone" target="_blank" rel="noopener">Restaurant listing ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-strip">
+    <div class="info-inner">
+      <div>
+        <div class="eyebrow">Make time for a break</div>
+        <h2>More than a quick stop.</h2>
+        <p>Port Shepstone Mall brings shopping, food and transport together in one connected destination. Take a moment to recharge between errands, meet friends or enjoy a treat during your visit.</p>
+      </div>
+      <div class="info-note">
+        Dining outlets are located within the mall's retail levels. Shared mall seating and food-court facilities are subject to the centre's current layout and operating arrangements.
+      </div>
+    </div>
+  </section>
+
+  <section class="visit-panel">
+    <div class="eyebrow dark">Plan your visit</div>
+    <h2>Your next stop starts here.</h2>
+    <p>Trading hours, menus and availability can change by outlet, season and public holiday. Please check the restaurant's official branch information before travelling for a specific meal or service.</p>
+    <a class="button" href="find-us.html">Find the mall</a>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">PORT SHEPSTONE MALL</div>
+      <p>A connected retail and transport destination in the heart of Port Shepstone, bringing shopping, services and everyday convenience together on the KwaZulu-Natal South Coast.</p>
+    </div>
+    <div class="footer-column">
+      <h4>Explore</h4>
+      <a href="about.html">Our Story</a>
+      <a href="stores.html">Stores</a>
+      <a href="dining.html">Dining</a>
+      <a href="whats-on.html">What's On</a>
+    </div>
+    <div class="footer-column">
+      <h4>Visitor information</h4>
+      <a href="explore.html">Explore the Mall</a>
+      <a href="find-us.html">Find Us</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> Port Shepstone Mall. All rights reserved.</span>
+    <span>Port Shepstone · KwaZulu-Natal · South Africa</span>
+  </div>
+</footer>
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.textContent = isOpen ? '×' : '☰';
+  });
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.textContent = '☰';
+  }));
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
+ 
