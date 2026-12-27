@@ -50,7 +50,8 @@
     .card-top{height:155px;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;background:linear-gradient(135deg,var(--navy),var(--navy2));position:relative;overflow:hidden}
     .card-top:before,.card-top:after{content:"";position:absolute;border:1px solid rgba(199,165,106,.28);border-radius:50%;width:190px;height:190px}
     .card-top:before{left:-95px;top:-120px}.card-top:after{right:-110px;bottom:-145px}
-    .card-monogram{position:relative;z-index:1;color:#fff;font-family:var(--serif);font-size:29px;letter-spacing:1px}
+    .logo-wrap{position:relative;z-index:1;width:min(78%,260px);height:104px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:12px 18px;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+    .restaurant-logo{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
     .card-body{padding:24px;display:flex;flex-direction:column;flex:1}
     .category{color:var(--teal);font-size:10px;letter-spacing:1.8px;text-transform:uppercase;font-weight:bold}
     .card-body h3{font-size:27px;color:var(--navy);line-height:1.15;margin:9px 0}
@@ -129,7 +130,7 @@
 
       <div class="dining-grid">
         <article class="dining-card">
-          <div class="card-top"><div class="card-monogram">McDonald's</div></div>
+          <div class="card-top"><div class="logo-wrap"><img class="restaurant-logo" src="assets/logos/mcdonalds.png" alt="McDonald's logo" loading="lazy"></div></div>
           <div class="card-body">
             <div class="category">Burgers · Fast food</div>
             <h3>McDonald's</h3>
@@ -140,7 +141,7 @@
         </article>
 
         <article class="dining-card">
-          <div class="card-top"><div class="card-monogram">KFC</div></div>
+          <div class="card-top"><div class="logo-wrap"><img class="restaurant-logo" src="assets/logos/kfc.png" alt="KFC logo" loading="lazy"></div></div>
           <div class="card-body">
             <div class="category">Chicken · Fast food</div>
             <h3>KFC</h3>
@@ -151,7 +152,7 @@
         </article>
 
         <article class="dining-card">
-          <div class="card-top"><div class="card-monogram">Debonairs Pizza</div></div>
+          <div class="card-top"><div class="logo-wrap"><img class="restaurant-logo" src="assets/logos/debonairs.png" alt="Debonairs Pizza logo" loading="lazy"></div></div>
           <div class="card-body">
             <div class="category">Pizza · Takeaway</div>
             <h3>Debonairs Pizza</h3>
@@ -162,7 +163,7 @@
         </article>
 
         <article class="dining-card">
-          <div class="card-top"><div class="card-monogram">HUNGRY LION</div></div>
+          <div class="card-top"><div class="logo-wrap"><img class="restaurant-logo" src="assets/logos/hungry-lion.png" alt="Hungry Lion logo" loading="lazy"></div></div>
           <div class="card-body">
             <div class="category">Chicken · Quick meals</div>
             <h3>Hungry Lion</h3>
@@ -173,7 +174,7 @@
         </article>
 
         <article class="dining-card">
-          <div class="card-top"><div class="card-monogram">Milky Lane</div></div>
+          <div class="card-top"><div class="logo-wrap"><img class="restaurant-logo" src="assets/logos/milky-lane.png" alt="Milky Lane logo" loading="lazy"></div></div>
           <div class="card-body">
             <div class="category">Desserts · Waffles · Ice cream</div>
             <h3>Milky Lane</h3>
@@ -184,7 +185,7 @@
         </article>
 
         <article class="dining-card">
-          <div class="card-top"><div class="card-monogram">BREYANI KING</div></div>
+          <div class="card-top"><div class="logo-wrap"><img class="restaurant-logo" src="assets/logos/breyani-king.png" alt="Breyani King logo" loading="lazy"></div></div>
           <div class="card-body">
             <div class="category">Breyani · Curry · Meals</div>
             <h3>Breyani King</h3>
@@ -260,4 +261,3 @@
 </script>
 </body>
 </html>
- 
