@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081525">
+<meta name="description" content="Explore Port Shepstone Mall — shopping, transport, public spaces and visitor facilities in the heart of Port Shepstone.">
+<title>Explore | Port Shepstone Mall</title>
+<style>
+:root{--navy:#081525;--navy2:#10243b;--navy3:#19334f;--gold:#c9a45c;--cream:#f5f1e8;--muted:#b9c4ce;--teal:#3d8d89;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:#172536;font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}.topbar{background:#06101d;color:#dce4eb;text-align:center;padding:8px 16px;font-size:12px;letter-spacing:1.5px}
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(201,164,92,.35)}
+.nav-wrap{max-width:1200px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-family:Georgia,serif;font-size:20px;letter-spacing:2px;font-weight:bold}.brand span{display:block;font:10px Arial,sans-serif;letter-spacing:3px;color:var(--gold);margin-top:2px}
+nav{display:flex;align-items:center;gap:19px;flex-wrap:wrap}nav a{font-size:12px;color:#dce4eb;letter-spacing:.5px}nav a:hover,nav a.active{color:var(--gold)}
+.menu-btn{display:none;background:none;border:1px solid #526174;color:white;padding:8px 11px;border-radius:4px}
+.hero{min-height:440px;background:linear-gradient(90deg,rgba(8,21,37,.94),rgba(8,21,37,.65),rgba(8,21,37,.28)),url('assets/images/mall-exterior.jpg') center/cover;display:flex;align-items:center;color:white}
+.hero-inner{width:min(1120px,90%);margin:auto;padding:75px 0}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:bold}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:normal;line-height:1.15}h1{font-size:clamp(42px,7vw,76px);max-width:700px;margin:17px 0} .hero p{max-width:610px;color:#e1e7ec;font-size:17px}
+.gold-line{width:65px;height:3px;background:var(--gold);margin:25px 0}
+main{max-width:1120px;width:90%;margin:auto}.intro{padding:75px 0 45px;display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}
+.section-label{font-size:11px;letter-spacing:2.5px;color:#98743a;text-transform:uppercase;font-weight:bold}
+h2{font-size:clamp(31px,4vw,45px);color:var(--navy);margin:12px 0 18px}.intro p{color:#536170}
+.intro-panel{background:var(--navy);color:white;padding:32px;border-left:4px solid var(--gold)}.intro-panel h3{font-size:25px;margin:0 0 12px}.intro-panel p{color:#cbd5de;margin:0}
+.explore-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:25px 0 80px}
+.explore-card{background:white;box-shadow:0 8px 28px rgba(8,21,37,.07);padding:27px 25px;border-top:3px solid var(--gold);min-height:230px}
+.card-number{font-family:Georgia,serif;font-size:30px;color:#c7a66b}.explore-card h3{font-size:24px;color:var(--navy);margin:12px 0}.explore-card p{font-size:14px;color:#5d6874;margin:0}
+.levels{background:var(--navy);color:white;padding:72px 0}.levels-inner{max-width:1120px;width:90%;margin:auto}.levels h2{color:white}.levels-intro{color:#c5d0da;max-width:650px}
+.level-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}.level{padding:23px;border:1px solid rgba(201,164,92,.4);background:rgba(255,255,255,.035)}.level small{color:var(--gold);letter-spacing:2px;text-transform:uppercase}.level h3{font-size:23px;margin:10px 0}.level p{font-size:14px;color:#c5d0da;margin:0}
+.visit{padding:75px 0;display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.visit-box{background:#e9e2d4;padding:30px}.visit-box h3{font-size:25px;color:var(--navy);margin-top:0}.visit-box p{color:#56616c;font-size:14px}
+.cta{background:var(--teal);color:white;padding:48px 5%;text-align:center}.cta h2{color:white;margin:0 0 12px}.cta p{margin:0 auto 22px;max-width:600px;color:#e4f0ef}.btn{display:inline-block;background:var(--gold);color:var(--navy);padding:12px 22px;font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;border-radius:2px}
+footer{background:#06101d;color:#c5d0da;padding:38px 5%}.footer-inner{max-width:1120px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.footer-brand{font-family:Georgia,serif;color:white;letter-spacing:2px}.footer-links{display:flex;gap:17px;flex-wrap:wrap;font-size:12px}.copyright{max-width:1120px;margin:24px auto 0;border-top:1px solid #293747;padding-top:16px;font-size:11px;color:#8998a6}
+@media(max-width:850px){nav{gap:11px}nav a{font-size:11px}.explore-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.nav-wrap{padding:13px 18px}.menu-btn{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);padding:18px 22px 22px;flex-direction:column;align-items:flex-start;border-top:1px solid #293747}nav.open{display:flex}nav a{font-size:13px;padding:5px 0}.hero{min-height:400px}.hero-inner{padding:55px 0}.intro,.visit{grid-template-columns:1fr;gap:25px;padding:55px 0}.explore-grid,.level-list{grid-template-columns:1fr}.explore-card{min-height:0}.levels{padding:55px 0}}
+</style>
+</head>
+<body>
+<div class="topbar">PORT SHEPSTONE · KWAZULU-NATAL · SOUTH AFRICA</div>
+<header><div class="nav-wrap">
+<a class="brand" href="index.html">PORT SHEPSTONE MALL<span>SHOP · CONNECT · EXPERIENCE</span></a>
+<button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">MENU ☰</button>
+<nav id="mainNav">
+<a href="index.html">Home</a><a href="about.html">Our Story</a><a href="stores.html">Stores</a><a href="dining.html">Dining</a><a href="whats-on.html">What's On</a><a class="active" href="explore.html">Explore</a><a href="find-us.html">Find Us</a><a href="contact.html">Contact</a>
+</nav></div></header>
+<section class="hero"><div class="hero-inner">
+<div class="eyebrow">More than a shopping destination</div>
+<h1>Explore Port Shepstone Mall</h1>
+<div class="gold-line"></div>
+<p>Discover a connected destination bringing retail, food, commuter facilities and community spaces together in the heart of Port Shepstone.</p>
+</div></section>
+<main>
+<section class="intro">
+<div><div class="section-label">Discover the experience</div><h2>A place to shop, connect and move.</h2>
+<p>Port Shepstone Mall brings together everyday essentials, retail experiences and transport facilities in one central destination. Whether you're visiting to shop, meet, eat or continue your journey, the mall is designed to serve the wider community.</p>
+<p>Explore the different spaces and facilities that make the destination more than a conventional shopping centre.</p></div>
+<div class="intro-panel"><h3>One destination. Many reasons to visit.</h3><p>From retail and dining to commuter connections and shared public spaces, discover the different ways to experience Port Shepstone Mall.</p></div>
+</section>
+<section class="explore-grid">
+<article class="explore-card"><div class="card-number">01</div><h3>Shopping</h3><p>Explore a mix of retail stores, fashion, groceries, pharmacies, banking and everyday services across the mall.</p></article>
+<article class="explore-card"><div class="card-number">02</div><h3>Food & Dining</h3><p>Take a break, grab a quick meal or enjoy a food stop during your visit. Discover the dining options available at the mall.</p></article>
+<article class="explore-card"><div class="card-number">03</div><h3>Transport Hub</h3><p>The integrated transport hub supports commuter movement, with taxi and bus facilities connected to the wider town centre.</p></article>
+<article class="explore-card"><div class="card-number">04</div><h3>Parking</h3><p>Rooftop parking provides dedicated space for visitors arriving by car, with vehicle access from Ryder Street.</p></article>
+<article class="explore-card"><div class="card-number">05</div><h3>Community Spaces</h3><p>Shared spaces, including an amphitheatre and communal areas, contribute to the mall's role as a place to gather and connect.</p></article>
+<article class="explore-card"><div class="card-number">06</div><h3>Local Enterprise</h3><p>Discover opportunities for local businesses and entrepreneurs, including dedicated space supporting small and emerging enterprises.</p></article>
+</section>
+</main>
+<section class="levels"><div class="levels-inner">
+<div class="section-label">A connected destination</div><h2>Discover the different levels</h2>
+<p class="levels-intro">The mall's multi-level layout brings retail, commuter infrastructure and parking together within one integrated development.</p>
+<div class="level-list">
+<article class="level"><small>Level 0</small><h3>Transport & Connections</h3><p>Transport facilities support taxi and bus activity, commuter access and connections with the surrounding town centre.</p></article>
+<article class="level"><small>Levels 1 & 2</small><h3>Retail & Lifestyle</h3><p>Explore shopping, essential services, dining, communal seating and spaces for local enterprise.</p></article>
+<article class="level"><small>Level 3</small><h3>Rooftop Parking</h3><p>Visitor parking is provided on the rooftop level, with vehicle access via Ryder Street.</p></article>
+</div></div></section>
+<main><section class="visit">
+<div><div class="section-label">Plan your visit</div><h2>Make the most of your time here.</h2><p>Find the information you need before arriving, from directions and parking to the stores and dining options available during your visit.</p></div>
+<div class="visit-box"><h3>Start exploring</h3><p>Browse the mall directory, discover dining options or get directions to the destination.</p><p><strong>Location:</strong> Nelson Mandela Drive, Port Shepstone, KwaZulu-Natal.</p><a class="btn" href="find-us.html">Find the Mall</a></div>
+</section></main>
+<section class="cta"><h2>Your next visit starts here.</h2><p>Discover what's available, plan your route and experience Port Shepstone Mall.</p><a class="btn" href="stores.html">Explore Stores</a></section>
+<footer><div class="footer-inner"><div><div class="footer-brand">PORT SHEPSTONE MALL</div><small>SHOP · CONNECT · EXPERIENCE</small></div><div class="footer-links"><a href="about.html">Our Story</a><a href="stores.html">Stores</a><a href="dining.html">Dining</a><a href="whats-on.html">What's On</a><a href="find-us.html">Find Us</a><a href="contact.html">Contact</a></div></div><div class="copyright">© 2026 Port Shepstone Mall. All rights reserved.</div></footer>
+<script>
+const menuBtn=document.getElementById('menuBtn');const mainNav=document.getElementById('mainNav');
+menuBtn.addEventListener('click',()=>{const open=mainNav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
+</script>
+</body></html> 
