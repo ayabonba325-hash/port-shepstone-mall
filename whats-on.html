@@ -98,6 +98,12 @@ main {
   border:1px solid #e8e3d8;
   box-shadow:0 8px 25px rgba(9,45,53,.05);
 }
+.campaign {background:white;border-radius:10px;padding:26px;border:1px solid #e8e3d8;box-shadow:0 8px 25px rgba(9,45,53,.05);position:relative;overflow:hidden;}
+.campaign::before {content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold);}
+.campaign-date {color:#987638;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.campaign h3 {font-family:'Playfair Display',serif;font-size:24px;margin:14px 0;}
+.campaign p {color:#657477;font-size:14px;line-height:1.8;white-space:pre-wrap;}
+.section-block {margin-bottom:55px;}
 .event-date {
   color:#987638;
   font-size:12px;
@@ -169,14 +175,19 @@ footer span { color:var(--gold); }
 </section>
 
 <main>
-  <h2 class="section-heading">Events & Activities</h2>
-  <p class="intro">See what's happening at the mall.</p>
+  <section class="section-block">
+    <h2 class="section-heading">Current Campaigns & Promotions</h2>
+    <p class="intro">Discover the latest offers, promotions and special announcements from Port Shepstone Mall.</p>
+    <div id="campaignMessage" class="message">Loading campaigns...</div>
+    <div id="campaigns" class="events"></div>
+  </section>
 
-  <div id="eventMessage" class="message">
-    Loading events...
-  </div>
-
-  <div id="events" class="events"></div>
+  <section class="section-block">
+    <h2 class="section-heading">Events & Activities</h2>
+    <p class="intro">See what's happening at the mall.</p>
+    <div id="eventMessage" class="message">Loading events...</div>
+    <div id="events" class="events"></div>
+  </section>
 </main>
 
 <footer>
@@ -214,6 +225,49 @@ function formatDate(value) {
     hour:'2-digit',
     minute:'2-digit'
   });
+}
+
+const campaignsContainer = document.getElementById('campaigns');
+const campaignMessage = document.getElementById('campaignMessage');
+
+function formatCampaignPeriod(startValue, endValue) {
+  const start = new Date(startValue);
+  const end = new Date(endValue);
+  const options = { day:'numeric', month:'long', year:'numeric' };
+  if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) return 'Promotion dates to be confirmed';
+  return `${start.toLocaleDateString('en-ZA', options)} – ${end.toLocaleDateString('en-ZA', options)}`;
+}
+
+async function loadCampaigns() {
+  campaignMessage.style.display = 'block';
+  campaignMessage.textContent = 'Loading campaigns...';
+  campaignsContainer.innerHTML = '';
+  const now = new Date().toISOString();
+  const { data, error } = await supabase
+    .from('promotions')
+    .select('id,title,description,starts_at,ends_at,status')
+    .ilike('status', 'published')
+    .lte('starts_at', now)
+    .gte('ends_at', now)
+    .order('starts_at', { ascending:true });
+  if (error) {
+    console.error('Campaigns loading error:', error);
+    campaignMessage.textContent = 'Campaigns are temporarily unavailable. Please check back soon.';
+    return;
+  }
+  const activeCampaigns = data || [];
+  if (activeCampaigns.length === 0) {
+    campaignMessage.textContent = 'There are currently no active campaigns or promotions. Please check back soon.';
+    return;
+  }
+  campaignMessage.style.display = 'none';
+  campaignsContainer.innerHTML = activeCampaigns.map(campaign => `
+    <article class="campaign">
+      <div class="campaign-date">${escapeHTML(formatCampaignPeriod(campaign.starts_at, campaign.ends_at))}</div>
+      <h3>${escapeHTML(campaign.title)}</h3>
+      <p>${escapeHTML(campaign.description || 'Visit Port Shepstone Mall for more information.')}</p>
+    </article>
+  `).join('');
 }
 
 async function loadEvents() {
@@ -265,6 +319,7 @@ async function loadEvents() {
   `).join('');
 }
 
+loadCampaigns();
 loadEvents();
 </script>
 
